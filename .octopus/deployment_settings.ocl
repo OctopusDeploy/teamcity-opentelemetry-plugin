@@ -1,5 +1,5 @@
 release_notes_template = <<-EOT
-        #{each package in Octopus.Release.Package}#{each commit in package.Commits}#{unless commit.Comment | Contains "(TeamCity change in "}- [#{commit.CommitId | Substring 8}](#{commit.LinkUrl}) - #{commit.Comment}
+        #{each package in Octopus.Release.Package}#{each commit in package.Commits}#{unless commit.Comment | Contains "TeamCity change in '"}- [#{commit.CommitId | Substring 8}](#{commit.LinkUrl}) - #{commit.Comment}
         #{/unless}#{/each}#{/each}
         EOT
 
