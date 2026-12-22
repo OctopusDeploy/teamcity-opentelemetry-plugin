@@ -1,6 +1,6 @@
 release_notes_template = <<-EOT
-        #{each package in Octopus.Release.Package}#{if Octopus.Template.Each.First}#{each commit in package.Commits}#{unless commit.Comment | Contains "TeamCity change in '"}- [#{commit.CommitId | Substring 8}](#{commit.LinkUrl}) - #{commit.Comment}
-        #{/unless}#{/each}#{/if}#{/each}
+        #{each build in Octopus.Release.Builds}#{each commit in Octopus.Release.Package[#{build.Packages[0].PackageId}].Commits}#{unless commit.Comment | Contains "TeamCity change in '"}- [#{commit.CommitId | Substring 8}](#{commit.LinkUrl}) - #{commit.Comment}
+        #{/unless}#{/each}#{/each}
         EOT
 
 connectivity_policy {}
